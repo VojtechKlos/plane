@@ -771,7 +771,15 @@
     "drag_and_drop": "Yüklemek için herhangi bir yere sürükleyip bırakın",
     "delete": "Eki sil",
     "download": "İndir",
-    "uploaded_by": "{name} tarafından {date} tarihinde yüklendi"
+    "uploaded_by": "{name} tarafından {date} tarihinde yüklendi",
+    "files_too_large": "{count, plural, one {Şu dosya {size} MB sınırını aştığı için yüklenmeyecek} other {Şu dosyalar {size} MB sınırını aştığı için yüklenmeyecek}}: {names}",
+    "upload_many": {
+      "loading": "{count, plural, one {# ek} other {# ek}} yükleniyor...",
+      "success_title": "Ekler yüklendi",
+      "success": "{count, plural, one {# ek} other {# ek}} yüklendi.",
+      "error_title": "Bazı ekler yüklenemedi",
+      "error": "{count} ekten {failed} tanesi yüklenemedi."
+    }
   },
   "image_lightbox": {
     "label": "Görsel önizleme",

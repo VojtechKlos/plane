@@ -771,7 +771,15 @@
     "drag_and_drop": "Kéo và thả vào bất kỳ đâu để tải lên",
     "delete": "Xóa tệp đính kèm",
     "download": "Tải xuống",
-    "uploaded_by": "Được tải lên bởi {name} vào {date}"
+    "uploaded_by": "Được tải lên bởi {name} vào {date}",
+    "files_too_large": "{count, plural, one {Tệp lớn hơn {size} MB sẽ không được tải lên} other {Các tệp lớn hơn {size} MB sẽ không được tải lên}}: {names}",
+    "upload_many": {
+      "loading": "Đang tải lên {count, plural, one {# tệp đính kèm} other {# tệp đính kèm}}...",
+      "success_title": "Đã tải lên tệp đính kèm",
+      "success": "Đã tải lên {count, plural, one {# tệp đính kèm} other {# tệp đính kèm}}.",
+      "error_title": "Một số tệp đính kèm chưa được tải lên",
+      "error": "Không thể tải lên {failed} trên {count} tệp đính kèm."
+    }
   },
   "image_lightbox": {
     "label": "Xem trước hình ảnh",

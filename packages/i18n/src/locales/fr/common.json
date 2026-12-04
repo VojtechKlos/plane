@@ -771,7 +771,15 @@
     "drag_and_drop": "Glissez-déposez n’importe où pour uploader",
     "delete": "Supprimer la pièce jointe",
     "download": "Télécharger",
-    "uploaded_by": "Importé par {name} le {date}"
+    "uploaded_by": "Importé par {name} le {date}",
+    "files_too_large": "{count, plural, one {Ce fichier dépasse {size} Mo et ne sera pas importé} many {Ces fichiers dépassent {size} Mo et ne seront pas importés} other {Ces fichiers dépassent {size} Mo et ne seront pas importés}} : {names}",
+    "upload_many": {
+      "loading": "Importation de {count, plural, one {# pièce jointe} many {# pièces jointes} other {# pièces jointes}}…",
+      "success_title": "Pièces jointes importées",
+      "success": "{count, plural, one {# pièce jointe a été importée} many {# pièces jointes ont été importées} other {# pièces jointes ont été importées}}.",
+      "error_title": "Certaines pièces jointes n’ont pas été importées",
+      "error": "Impossible d’importer {failed} sur {count} pièces jointes."
+    }
   },
   "image_lightbox": {
     "label": "Aperçu de l'image",

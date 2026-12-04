@@ -4,19 +4,18 @@
  * See the LICENSE file for details.
  */
 
-import React, { useCallback, useState } from "react";
+import React, { useCallback } from "react";
 import { observer } from "mobx-react";
-import type { FileRejection } from "react-dropzone";
 import { useDropzone } from "react-dropzone";
 import { AddOutline } from "@makeplane/propel/icons";
 // plane imports
-import { setToast } from "@plane/blocks/toast";
 import type { TIssueServiceType } from "@plane/types";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 // plane web hooks
 import { useFileSize } from "@/hooks/use-file-size";
 // local imports
+import { useAttachmentFilesDrop } from "../../attachment/use-attachment-files-drop";
 import { useAttachmentOperations } from "./helper";
 
 type Props = {
@@ -30,8 +29,6 @@ type Props = {
 
 export const IssueAttachmentActionButton = observer(function IssueAttachmentActionButton(props: Props) {
   const { workspaceSlug, projectId, issueId, customButton, disabled = false, issueServiceType } = props;
-  // state
-  const [isLoading, setIsLoading] = useState(false);
   // store hooks
   const { setLastWidgetAction, fetchActivities } = useIssueDetail(issueServiceType);
   // file size
@@ -44,61 +41,32 @@ export const IssueAttachmentActionButton = observer(function IssueAttachmentActi
     issueServiceType
   );
   // handlers
-  const handleFetchPropertyActivities = useCallback(() => {
+  const handleUploadsSettled = useCallback(() => {
     fetchActivities(workspaceSlug, projectId, issueId);
-  }, [fetchActivities, workspaceSlug, projectId, issueId]);
+    setLastWidgetAction("attachments");
+  }, [fetchActivities, workspaceSlug, projectId, issueId, setLastWidgetAction]);
 
-  const onDrop = useCallback(
-    (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      const totalAttachedFiles = acceptedFiles.length + rejectedFiles.length;
-
-      if (rejectedFiles.length === 0) {
-        const currentFile: File = acceptedFiles[0];
-        if (!currentFile || !workspaceSlug) return;
-
-        setIsLoading(true);
-        attachmentOperations
-          .create(currentFile)
-          .catch(() => {
-            setToast({
-              type: "error",
-              title: "Error!",
-              message: "File could not be attached. Try uploading again.",
-            });
-          })
-          .finally(() => {
-            handleFetchPropertyActivities();
-            setLastWidgetAction("attachments");
-            setIsLoading(false);
-          });
-        return;
-      }
-
-      setToast({
-        type: "error",
-        title: "Error!",
-        message:
-          totalAttachedFiles > 1
-            ? "Only one file can be uploaded at a time."
-            : `File must be of ${maxFileSize / 1024 / 1024}MB or less in size.`,
-      });
-      return;
-    },
-    [attachmentOperations, maxFileSize, workspaceSlug, handleFetchPropertyActivities, setLastWidgetAction]
-  );
+  const onDrop = useAttachmentFilesDrop({
+    workspaceSlug,
+    attachmentOperations,
+    onSettled: handleUploadsSettled,
+  });
 
   const { getRootProps, getInputProps } = useDropzone({
     onDrop,
     maxSize: maxFileSize,
-    multiple: false,
-    disabled: isLoading || disabled,
+    disabled,
   });
 
   return (
     <div
+      role="presentation"
       onClick={(e) => {
         // TODO: Remove extra div and move event propagation to button
         e.stopPropagation();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") e.stopPropagation();
       }}
     >
       <button {...getRootProps()} type="button" disabled={disabled}>

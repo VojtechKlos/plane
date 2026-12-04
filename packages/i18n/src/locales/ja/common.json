@@ -771,7 +771,15 @@
     "drag_and_drop": "どこにでもドラッグ＆ドロップでアップロード",
     "delete": "添付ファイルを削除",
     "download": "ダウンロード",
-    "uploaded_by": "{name}が{date}にアップロード"
+    "uploaded_by": "{name}が{date}にアップロード",
+    "files_too_large": "{count, plural, one {次のファイルは{size} MBを超えているため、アップロードされません} other {次のファイルは{size} MBを超えているため、アップロードされません}}：{names}",
+    "upload_many": {
+      "loading": "{count, plural, one {#件の添付ファイル} other {#件の添付ファイル}}をアップロードしています…",
+      "success_title": "添付ファイルをアップロードしました",
+      "success": "{count, plural, one {#件の添付ファイル} other {#件の添付ファイル}}をアップロードしました。",
+      "error_title": "一部の添付ファイルをアップロードできませんでした",
+      "error": "{count}件中{failed}件の添付ファイルをアップロードできませんでした。"
+    }
   },
   "image_lightbox": {
     "label": "画像プレビュー",

@@ -771,7 +771,15 @@
     "drag_and_drop": "Sleep en zet ergens neer om te uploaden",
     "delete": "Bijlage verwijderen",
     "download": "Downloaden",
-    "uploaded_by": "Geüpload door {name} op {date}"
+    "uploaded_by": "Geüpload door {name} op {date}",
+    "files_too_large": "{count, plural, one {Dit bestand is groter dan {size} MB en wordt niet geüpload} other {Deze bestanden zijn groter dan {size} MB en worden niet geüpload}}: {names}",
+    "upload_many": {
+      "loading": "{count, plural, one {# bijlage wordt} other {# bijlagen worden}} geüpload...",
+      "success_title": "Bijlagen geüpload",
+      "success": "{count, plural, one {# bijlage is} other {# bijlagen zijn}} geüpload.",
+      "error_title": "Niet alle bijlagen zijn geüpload",
+      "error": "Uploaden mislukt voor {failed} van de {count} bijlagen."
+    }
   },
   "image_lightbox": {
     "label": "Afbeeldingsvoorbeeld",

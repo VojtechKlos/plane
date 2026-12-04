@@ -771,7 +771,15 @@
     "drag_and_drop": "拖曳到任何位置以上傳",
     "delete": "刪除附件",
     "download": "下載",
-    "uploaded_by": "由 {name} 於 {date} 上傳"
+    "uploaded_by": "由 {name} 於 {date} 上傳",
+    "files_too_large": "{count, plural, one {以下檔案超過 {size} MB，不會上傳} other {以下檔案超過 {size} MB，不會上傳}}：{names}",
+    "upload_many": {
+      "loading": "正在上傳 {count, plural, one {# 個附件} other {# 個附件}}…",
+      "success_title": "附件已上傳",
+      "success": "已上傳 {count, plural, one {# 個附件} other {# 個附件}}。",
+      "error_title": "部分附件未上傳",
+      "error": "{count} 個附件中有 {failed} 個無法上傳。"
+    }
   },
   "image_lightbox": {
     "label": "圖片預覽",

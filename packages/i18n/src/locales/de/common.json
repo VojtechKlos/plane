@@ -771,7 +771,15 @@
     "drag_and_drop": "Datei hierher ziehen, um sie hochzuladen",
     "delete": "Anhang löschen",
     "download": "Herunterladen",
-    "uploaded_by": "Hochgeladen von {name} am {date}"
+    "uploaded_by": "Hochgeladen von {name} am {date}",
+    "files_too_large": "{count, plural, one {Diese Datei ist größer als {size} MB und wird nicht hochgeladen} other {Diese Dateien sind größer als {size} MB und werden nicht hochgeladen}}: {names}",
+    "upload_many": {
+      "loading": "{count, plural, one {# Anhang wird} other {# Anhänge werden}} hochgeladen...",
+      "success_title": "Anhänge hochgeladen",
+      "success": "{count, plural, one {# Anhang wurde} other {# Anhänge wurden}} hochgeladen.",
+      "error_title": "Einige Anhänge wurden nicht hochgeladen",
+      "error": "Hochladen fehlgeschlagen: {failed} von {count} Anhängen."
+    }
   },
   "image_lightbox": {
     "label": "Bildvorschau",

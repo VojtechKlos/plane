@@ -16,7 +16,7 @@ import { EIssueServiceType } from "@plane/types";
 import { Icon } from "@makeplane/propel/components/icon";
 import { IconButton } from "@makeplane/propel/components/icon-button";
 import { Menu, MenuContent, MenuItem, MenuTrigger } from "@makeplane/propel/components/menu";
-import { convertBytesToSize, getFileExtension, getFileName, getFileURL, renderFormattedDate } from "@plane/utils";
+import { convertBytesToSize, getFileExtension, getFileName, getFileURL } from "@plane/utils";
 // components
 //
 import { ButtonAvatars } from "@/components/dropdowns/member/avatar";
@@ -27,7 +27,12 @@ import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 import { usePlatformOS } from "@/hooks/use-platform-os";
 // local imports
-import { downloadAttachment, getAttachmentInlineURL, isPreviewableImageAttachment } from "./helper";
+import {
+  downloadAttachment,
+  formatAttachmentUploadedAt,
+  getAttachmentInlineURL,
+  isPreviewableImageAttachment,
+} from "./helper";
 
 type TIssueAttachmentsListItem = {
   attachmentId: string;
@@ -36,7 +41,7 @@ type TIssueAttachmentsListItem = {
 };
 
 export const IssueAttachmentsListItem = observer(function IssueAttachmentsListItem(props: TIssueAttachmentsListItem) {
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // props
   const { attachmentId, disabled, issueServiceType = EIssueServiceType.ISSUES } = props;
   // store hooks
@@ -56,6 +61,8 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
   const fileURL = getFileURL(attachment?.asset_url ?? "");
   const isImage = isPreviewableImageAttachment(attachment);
   const thumbnailURL = attachment && isImage && !hasThumbnailFailed ? getAttachmentInlineURL(attachment) : undefined;
+  const uploaderName = attachment?.created_by ? getUserDetails(attachment.created_by)?.display_name : undefined;
+  const uploadedAt = attachment ? formatAttachmentUploadedAt(attachment, currentLocale) : undefined;
   // hooks
   const { isMobile } = usePlatformOS();
 
@@ -72,9 +79,9 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
           else window.open(fileURL, "_blank");
         }}
       >
-        <div className="group flex h-11 items-center justify-between gap-3 px-3 hover:bg-surface-2">
-          <div className="flex items-center gap-3 truncate text-13">
-            <div className="flex items-center gap-3">
+        <div className="group flex items-center justify-between gap-3 px-3 py-2 hover:bg-surface-2">
+          <div className="flex min-w-0 items-center gap-3 text-13">
+            <div className="flex shrink-0 items-center gap-3">
               {thumbnailURL ? (
                 <img
                   src={thumbnailURL}
@@ -87,28 +94,21 @@ export const IssueAttachmentsListItem = observer(function IssueAttachmentsListIt
                 fileIcon
               )}
             </div>
-            <Tooltip label={`${fileName}.${fileExtension}`} layout="stacked" disabled={isMobile}>
-              <p className="truncate font-medium text-secondary">{`${fileName}.${fileExtension}`}</p>
-            </Tooltip>
-            <span className="flex size-1.5 rounded-full bg-layer-1" />
-            <span className="shrink-0 text-placeholder">{convertBytesToSize(attachment.attributes.size)}</span>
+            <div className="flex min-w-0 flex-col items-start text-left">
+              <Tooltip label={`${fileName}.${fileExtension}`} layout="stacked" disabled={isMobile}>
+                <p className="max-w-full truncate font-medium text-secondary">{`${fileName}.${fileExtension}`}</p>
+              </Tooltip>
+              <p className="max-w-full truncate text-11 text-placeholder">
+                {[convertBytesToSize(attachment.attributes.size), uploaderName, uploadedAt].filter(Boolean).join(" · ")}
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex shrink-0 items-center gap-3">
             {attachment?.created_by && (
-              <>
-                <Tooltip
-                  label={`${
-                    getUserDetails(attachment?.created_by)?.display_name ?? ""
-                  } uploaded on ${renderFormattedDate(attachment.updated_at)}`}
-                  layout="stacked"
-                  disabled={isMobile}
-                >
-                  <div className="flex items-center justify-center">
-                    <ButtonAvatars showTooltip userIds={attachment?.created_by} />
-                  </div>
-                </Tooltip>
-              </>
+              <div className="flex items-center justify-center">
+                <ButtonAvatars showTooltip userIds={attachment?.created_by} />
+              </div>
             )}
 
             {/* The whole row is a button that opens the attachment, so the menu's own

@@ -4,7 +4,7 @@
  * See the LICENSE file for details.
  */
 
-import { uniq, pull, set, debounce, update, concat } from "lodash-es";
+import { uniq, pull, set, update, concat } from "lodash-es";
 import { action, computed, makeObservable, observable, runInAction } from "mobx";
 import { computedFn } from "mobx-utils";
 import { v4 as uuidv4 } from "uuid";
@@ -133,11 +133,14 @@ export class IssueAttachmentStore implements IIssueAttachmentStore {
     return response;
   };
 
-  private debouncedUpdateProgress = debounce((issueId: string, tempId: string, progress: number) => {
+  // Not debounced: one shared debounce would drop the progress of all but one of several parallel
+  // uploads, and a late call could re-create the status of an upload that has already finished.
+  private updateProgress = (issueId: string, tempId: string, progress: number) => {
     runInAction(() => {
+      if (!this.attachmentsUploadStatusMap[issueId]?.[tempId]) return;
       set(this.attachmentsUploadStatusMap, [issueId, tempId, "progress"], progress);
     });
-  }, 16);
+  };
 
   createAttachment = async (workspaceSlug: string, projectId: string, issueId: string, file: File) => {
     const tempId = uuidv4();
@@ -159,7 +162,7 @@ export class IssueAttachmentStore implements IIssueAttachmentStore {
         file,
         (progressEvent) => {
           const progressPercentage = Math.round((progressEvent.progress ?? 0) * 100);
-          this.debouncedUpdateProgress(issueId, tempId, progressPercentage);
+          this.updateProgress(issueId, tempId, progressPercentage);
         }
       );
 

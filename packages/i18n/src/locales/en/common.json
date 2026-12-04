@@ -771,7 +771,15 @@
     "drag_and_drop": "Drag and drop anywhere to upload",
     "delete": "Delete attachment",
     "download": "Download",
-    "uploaded_by": "Uploaded by {name} on {date}"
+    "uploaded_by": "Uploaded by {name} on {date}",
+    "files_too_large": "{count, plural, one {This file is larger than {size} MB and will not be uploaded} other {These files are larger than {size} MB and will not be uploaded}}: {names}",
+    "upload_many": {
+      "loading": "Uploading {count, plural, one {# attachment} other {# attachments}}...",
+      "success_title": "Attachments uploaded",
+      "success": "{count, plural, one {# attachment has} other {# attachments have}} been uploaded.",
+      "error_title": "Some attachments not uploaded",
+      "error": "{failed} of {count} attachments could not be uploaded."
+    }
   },
   "image_lightbox": {
     "label": "Image preview",

@@ -771,7 +771,15 @@
     "drag_and_drop": "Trage și plasează oriunde pentru a încărca",
     "delete": "Șterge atașamentul",
     "download": "Descarcă",
-    "uploaded_by": "Încărcat de {name} pe {date}"
+    "uploaded_by": "Încărcat de {name} pe {date}",
+    "files_too_large": "{count, plural, one {Acest fișier depășește {size} MB și nu va fi încărcat} few {Aceste fișiere depășesc {size} MB și nu vor fi încărcate} other {Aceste fișiere depășesc {size} MB și nu vor fi încărcate}}: {names}",
+    "upload_many": {
+      "loading": "Se încarcă {count, plural, one {# atașament} few {# atașamente} other {# de atașamente}}...",
+      "success_title": "Atașamente încărcate",
+      "success": "{count, plural, one {A fost încărcat # atașament} few {Au fost încărcate # atașamente} other {Au fost încărcate # de atașamente}}.",
+      "error_title": "Unele atașamente nu au fost încărcate",
+      "error": "Nu s-au putut încărca {failed} din {count, plural, one {# atașament} few {# atașamente} other {# de atașamente}}."
+    }
   },
   "image_lightbox": {
     "label": "Previzualizare imagine",

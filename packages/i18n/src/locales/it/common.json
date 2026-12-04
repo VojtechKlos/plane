@@ -771,7 +771,15 @@
     "drag_and_drop": "Trascina e rilascia ovunque per caricare",
     "delete": "Elimina allegato",
     "download": "Scarica",
-    "uploaded_by": "Caricato da {name} il {date}"
+    "uploaded_by": "Caricato da {name} il {date}",
+    "files_too_large": "{count, plural, one {Questo file supera {size} MB e non verrà caricato} many {Questi file superano {size} MB e non verranno caricati} other {Questi file superano {size} MB e non verranno caricati}}: {names}",
+    "upload_many": {
+      "loading": "Caricamento di {count, plural, one {# allegato} many {# allegati} other {# allegati}}...",
+      "success_title": "Allegati caricati",
+      "success": "{count, plural, one {# allegato caricato} many {# allegati caricati} other {# allegati caricati}}.",
+      "error_title": "Alcuni allegati non sono stati caricati",
+      "error": "Impossibile caricare {failed} su {count} allegati."
+    }
   },
   "image_lightbox": {
     "label": "Anteprima immagine",

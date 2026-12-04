@@ -771,7 +771,15 @@
     "drag_and_drop": "Przeciągnij plik w dowolne miejsce, aby przesłać",
     "delete": "Usuń załącznik",
     "download": "Pobierz",
-    "uploaded_by": "Przesłane przez {name} dnia {date}"
+    "uploaded_by": "Przesłane przez {name} dnia {date}",
+    "files_too_large": "{count, plural, one {Plik większy niż {size} MB nie zostanie przesłany} few {Pliki większe niż {size} MB nie zostaną przesłane} many {Pliki większe niż {size} MB nie zostaną przesłane} other {Pliki większe niż {size} MB nie zostaną przesłane}}: {names}",
+    "upload_many": {
+      "loading": "Przesyłanie {count, plural, one {# załącznika} few {# załączników} many {# załączników} other {# załącznika}}...",
+      "success_title": "Załączniki przesłane",
+      "success": "{count, plural, one {Przesłano # załącznik} few {Przesłano # załączniki} many {Przesłano # załączników} other {Przesłano # załącznika}}.",
+      "error_title": "Nie udało się przesłać niektórych załączników",
+      "error": "Nie udało się przesłać {failed} z {count} załączników."
+    }
   },
   "image_lightbox": {
     "label": "Podgląd obrazu",

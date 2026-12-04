@@ -4,13 +4,11 @@
  * See the LICENSE file for details.
  */
 
-import { useCallback, useState } from "react";
+import { useCallback } from "react";
 import { observer } from "mobx-react";
-import type { FileRejection } from "react-dropzone";
 import { useDropzone } from "react-dropzone";
 import { UploadOutline } from "@makeplane/propel/icons";
 import { useTranslation } from "@plane/i18n";
-import { setToast } from "@plane/blocks/toast";
 import type { TIssueServiceType } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
 // hooks
@@ -25,6 +23,7 @@ import { IssueAttachmentsListItem } from "./attachment-list-item";
 import { IssueAttachmentsUploadItem } from "./attachment-list-upload-item";
 // types
 import { IssueAttachmentDeleteModal } from "./delete-attachment-modal";
+import { useAttachmentFilesDrop } from "./use-attachment-files-drop";
 
 type TIssueAttachmentItemList = {
   workspaceSlug: string;
@@ -45,8 +44,6 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
     issueServiceType = EIssueServiceType.ISSUES,
   } = props;
   const { t } = useTranslation();
-  // states
-  const [isUploading, setIsUploading] = useState(false);
   // store hooks
   const {
     attachment: { getAttachmentsByIssueId },
@@ -55,7 +52,6 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
     fetchActivities,
   } = useIssueDetail(issueServiceType);
   const { operations: attachmentOperations, snapshot: attachmentSnapshot } = attachmentHelpers;
-  const { create: createAttachment } = attachmentOperations;
   const { uploadStatus } = attachmentSnapshot;
   // file size
   const { maxFileSize } = useFileSize();
@@ -67,48 +63,16 @@ export const IssueAttachmentItemList = observer(function IssueAttachmentItemList
     fetchActivities(workspaceSlug, projectId, issueId);
   }, [fetchActivities, workspaceSlug, projectId, issueId]);
 
-  const onDrop = useCallback(
-    (acceptedFiles: File[], rejectedFiles: FileRejection[]) => {
-      const totalAttachedFiles = acceptedFiles.length + rejectedFiles.length;
-
-      if (rejectedFiles.length === 0) {
-        const currentFile: File = acceptedFiles[0];
-        if (!currentFile || !workspaceSlug) return;
-
-        setIsUploading(true);
-        createAttachment(currentFile)
-          .catch(() => {
-            setToast({
-              type: "error",
-              title: t("toast.error"),
-              message: t("attachment.error"),
-            });
-          })
-          .finally(() => {
-            handleFetchPropertyActivities();
-            setIsUploading(false);
-          });
-        return;
-      }
-
-      setToast({
-        type: "error",
-        title: t("toast.error"),
-        message:
-          totalAttachedFiles > 1
-            ? t("attachment.only_one_file_allowed")
-            : t("attachment.file_size_limit", { size: maxFileSize / 1024 / 1024 }),
-      });
-      return;
-    },
-    [createAttachment, maxFileSize, workspaceSlug, handleFetchPropertyActivities, t]
-  );
+  const onDrop = useAttachmentFilesDrop({
+    workspaceSlug,
+    attachmentOperations,
+    onSettled: handleFetchPropertyActivities,
+  });
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop,
     maxSize: maxFileSize,
-    multiple: false,
-    disabled: isUploading || disabled,
+    disabled,
   });
 
   return (

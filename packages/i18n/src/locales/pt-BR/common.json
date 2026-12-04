@@ -771,7 +771,15 @@
     "drag_and_drop": "Arraste e solte em qualquer lugar para enviar",
     "delete": "Excluir anexo",
     "download": "Baixar",
-    "uploaded_by": "Enviado por {name} em {date}"
+    "uploaded_by": "Enviado por {name} em {date}",
+    "files_too_large": "{count, plural, one {Este arquivo tem mais de {size} MB e não será enviado} many {Estes arquivos têm mais de {size} MB e não serão enviados} other {Estes arquivos têm mais de {size} MB e não serão enviados}}: {names}",
+    "upload_many": {
+      "loading": "Enviando {count, plural, one {# anexo} many {# anexos} other {# anexos}}...",
+      "success_title": "Anexos enviados",
+      "success": "{count, plural, one {# anexo foi enviado} many {# anexos foram enviados} other {# anexos foram enviados}}.",
+      "error_title": "Alguns anexos não foram enviados",
+      "error": "Não foi possível enviar {failed} de {count} anexos."
+    }
   },
   "image_lightbox": {
     "label": "Visualização da imagem",

@@ -771,7 +771,15 @@
     "drag_and_drop": "Přetáhněte soubor kamkoli pro nahrání",
     "delete": "Smazat přílohu",
     "download": "Stáhnout",
-    "uploaded_by": "Nahráno uživatelem {name} dne {date}"
+    "uploaded_by": "Nahráno uživatelem {name} dne {date}",
+    "files_too_large": "{count, plural, one {Soubor větší než {size} MB nebude nahrán} few {Soubory větší než {size} MB nebudou nahrány} many {Soubory větší než {size} MB nebudou nahrány} other {Soubory větší než {size} MB nebudou nahrány}}: {names}",
+    "upload_many": {
+      "loading": "Nahrávání {count, plural, one {# přílohy} few {# příloh} many {# přílohy} other {# příloh}}...",
+      "success_title": "Přílohy nahrány",
+      "success": "{count, plural, one {Byla nahrána # příloha} few {Byly nahrány # přílohy} many {Bylo nahráno # přílohy} other {Bylo nahráno # příloh}}.",
+      "error_title": "Některé přílohy se nepodařilo nahrát",
+      "error": "{failed} z {count} příloh se nepodařilo nahrát."
+    }
   },
   "image_lightbox": {
     "label": "Náhled obrázku",

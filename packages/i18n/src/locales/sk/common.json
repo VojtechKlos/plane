@@ -771,7 +771,15 @@
     "drag_and_drop": "Pretiahnite súbor kamkoľvek pre nahratie",
     "delete": "Zmazať prílohu",
     "download": "Stiahnuť",
-    "uploaded_by": "Nahrané používateľom {name} dňa {date}"
+    "uploaded_by": "Nahrané používateľom {name} dňa {date}",
+    "files_too_large": "{count, plural, one {Súbor väčší ako {size} MB sa nenahrá} few {Súbory väčšie ako {size} MB sa nenahrajú} many {Súbory väčšie ako {size} MB sa nenahrajú} other {Súbory väčšie ako {size} MB sa nenahrajú}}: {names}",
+    "upload_many": {
+      "loading": "Nahrávanie {count, plural, one {# prílohy} few {# príloh} many {# prílohy} other {# príloh}}...",
+      "success_title": "Prílohy nahrané",
+      "success": "{count, plural, one {Bola nahraná # príloha} few {Boli nahrané # prílohy} many {Bolo nahraných # prílohy} other {Bolo nahraných # príloh}}.",
+      "error_title": "Niektoré prílohy sa nepodarilo nahrať",
+      "error": "{failed} z {count} príloh sa nepodarilo nahrať."
+    }
   },
   "image_lightbox": {
     "label": "Náhľad obrázka",

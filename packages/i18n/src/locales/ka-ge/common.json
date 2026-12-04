@@ -771,7 +771,15 @@
     "drag_and_drop": "გადააადგილეთ და ჩააგდეთ ნებისმიერ ადგილას ატვირთვისთვის",
     "delete": "დანართის წაშლა",
     "download": "ჩამოტვირთვა",
-    "uploaded_by": "ატვირთულია: {name}, {date}"
+    "uploaded_by": "ატვირთულია: {name}, {date}",
+    "files_too_large": "{count, plural, one {ეს ფაილი აღემატება {size} MB-ს და არ აიტვირთება} other {ეს ფაილები აღემატება {size} MB-ს და არ აიტვირთება}}: {names}",
+    "upload_many": {
+      "loading": "იტვირთება {count, plural, one {# დანართი} other {# დანართი}}...",
+      "success_title": "დანართები აიტვირთა",
+      "success": "{count, plural, one {აიტვირთა # დანართი} other {აიტვირთა # დანართი}}.",
+      "error_title": "ზოგიერთი დანართი ვერ აიტვირთა",
+      "error": "{count}-დან {failed} დანართი ვერ აიტვირთა."
+    }
   },
   "image_lightbox": {
     "label": "სურათის გადახედვა",

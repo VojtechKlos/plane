@@ -11,12 +11,17 @@ import type { TImageLightboxImage } from "@plane/blocks/image-lightbox";
 import { useTranslation } from "@plane/i18n";
 import type { TIssueServiceType } from "@plane/types";
 import { EIssueServiceType } from "@plane/types";
-import { convertBytesToSize, renderFormattedDate } from "@plane/utils";
+import { convertBytesToSize } from "@plane/utils";
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useMember } from "@/hooks/store/use-member";
 // local imports
-import { downloadAttachment, getAttachmentInlineURL, isPreviewableImageAttachment } from "./helper";
+import {
+  downloadAttachment,
+  formatAttachmentUploadedAt,
+  getAttachmentInlineURL,
+  isPreviewableImageAttachment,
+} from "./helper";
 
 type TIssueAttachmentLightbox = {
   issueId: string;
@@ -26,7 +31,7 @@ type TIssueAttachmentLightbox = {
 
 export const IssueAttachmentLightbox = observer(function IssueAttachmentLightbox(props: TIssueAttachmentLightbox) {
   const { issueId, disabled, issueServiceType = EIssueServiceType.ISSUES } = props;
-  const { t } = useTranslation();
+  const { t, currentLocale } = useTranslation();
   // store hooks
   const { getUserDetails } = useMember();
   const {
@@ -48,7 +53,7 @@ export const IssueAttachmentLightbox = observer(function IssueAttachmentLightbox
         src,
         name: attachment.attributes.name,
         meta: uploader
-          ? `${size} · ${t("attachment.uploaded_by", { name: uploader, date: renderFormattedDate(attachment.updated_at) })}`
+          ? `${size} · ${t("attachment.uploaded_by", { name: uploader, date: formatAttachmentUploadedAt(attachment, currentLocale) })}`
           : size,
       },
     ];

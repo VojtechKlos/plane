@@ -771,7 +771,15 @@
     "drag_and_drop": "Seret dan jatuhkan di mana saja untuk mengunggah",
     "delete": "Hapus lampiran",
     "download": "Unduh",
-    "uploaded_by": "Diunggah oleh {name} pada {date}"
+    "uploaded_by": "Diunggah oleh {name} pada {date}",
+    "files_too_large": "{count, plural, one {File yang lebih besar dari {size} MB tidak akan diunggah} other {File yang lebih besar dari {size} MB tidak akan diunggah}}: {names}",
+    "upload_many": {
+      "loading": "Mengunggah {count, plural, one {# lampiran} other {# lampiran}}...",
+      "success_title": "Lampiran diunggah",
+      "success": "{count, plural, one {# lampiran} other {# lampiran}} berhasil diunggah.",
+      "error_title": "Beberapa lampiran tidak diunggah",
+      "error": "{failed} dari {count} lampiran tidak dapat diunggah."
+    }
   },
   "image_lightbox": {
     "label": "Pratinjau gambar",

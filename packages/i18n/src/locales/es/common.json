@@ -771,7 +771,15 @@
     "drag_and_drop": "Arrastra y suelta en cualquier lugar para subir",
     "delete": "Eliminar archivo adjunto",
     "download": "Descargar",
-    "uploaded_by": "Subido por {name} el {date}"
+    "uploaded_by": "Subido por {name} el {date}",
+    "files_too_large": "{count, plural, one {Este archivo supera los {size} MB y no se subirá} other {Estos archivos superan los {size} MB y no se subirán}}: {names}",
+    "upload_many": {
+      "loading": "Subiendo {count, plural, one {# archivo adjunto} other {# archivos adjuntos}}...",
+      "success_title": "Archivos adjuntos subidos",
+      "success": "{count, plural, one {Se subió # archivo adjunto} other {Se subieron # archivos adjuntos}}.",
+      "error_title": "Algunos archivos adjuntos no se subieron",
+      "error": "Error al subir {failed} de {count} archivos adjuntos."
+    }
   },
   "image_lightbox": {
     "label": "Vista previa de la imagen",

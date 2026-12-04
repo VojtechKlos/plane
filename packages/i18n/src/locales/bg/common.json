@@ -771,7 +771,15 @@
     "drag_and_drop": "Плъзнете и пуснете навсякъде, за да качите",
     "delete": "Изтрий прикачения файл",
     "download": "Изтегли",
-    "uploaded_by": "Качено от {name} на {date}"
+    "uploaded_by": "Качено от {name} на {date}",
+    "files_too_large": "{count, plural, one {Този файл е по-голям от {size} MB и няма да бъде качен} other {Тези файлове са по-големи от {size} MB и няма да бъдат качени}}: {names}",
+    "upload_many": {
+      "loading": "Качване на {count, plural, one {# прикачен файл} other {# прикачени файла}}...",
+      "success_title": "Прикачените файлове са качени",
+      "success": "{count, plural, one {Качен е # прикачен файл} other {Качени са # прикачени файла}}.",
+      "error_title": "Някои прикачени файлове не са качени",
+      "error": "Неуспешно качване на {failed} от {count} прикачени файла."
+    }
   },
   "image_lightbox": {
     "label": "Преглед на изображение",
