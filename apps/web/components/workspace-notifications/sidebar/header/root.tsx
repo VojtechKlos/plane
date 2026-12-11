@@ -13,6 +13,7 @@ import { Header } from "@plane/blocks/layout";
 // components
 import { BreadcrumbLink } from "@/components/common/breadcrumb-link";
 // local imports
+import { NotificationsBackButton } from "./back-button";
 import { NotificationSidebarHeaderOptions } from "./options";
 
 type TNotificationSidebarHeader = {
@@ -29,6 +30,7 @@ export const NotificationSidebarHeader = observer(function NotificationSidebarHe
   return (
     <Header className="my-auto bg-surface-1">
       <Header.LeftItem>
+        <NotificationsBackButton workspaceSlug={workspaceSlug} />
         <Breadcrumbs>
           <Breadcrumbs.Item
             component={
