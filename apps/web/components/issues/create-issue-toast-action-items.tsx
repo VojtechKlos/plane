@@ -11,6 +11,7 @@ import { copyTextToClipboard, copyUrlToClipboard, generateWorkItemLink } from "@
 // hooks
 import { useIssueDetail } from "@/hooks/store/use-issue-detail";
 import { useProject } from "@/hooks/store/use-project";
+import { useAppRouter } from "@/hooks/use-app-router";
 
 type TCreateIssueToastActionArgs = {
   workspaceSlug: string;
@@ -30,6 +31,7 @@ export function useCreateIssueToastActions() {
     issue: { getIssueById },
   } = useIssueDetail();
   const { getProjectIdentifierById } = useProject();
+  const router = useAppRouter();
 
   return useCallback(
     ({ workspaceSlug, issueId, isEpic = false }: TCreateIssueToastActionArgs): ToastActionItem[] => {
@@ -67,9 +69,10 @@ export function useCreateIssueToastActions() {
             void copyTextToClipboard(identifier);
           },
         },
-        { label: t("common.view"), href: workItemLink, target: "_blank", primary: true },
+        // Opens in the current tab, client-side: a new tab per created work item piles up tabs
+        { label: t("common.view"), onClick: () => router.push(workItemLink), primary: true },
       ];
     },
-    [t, getIssueById, getProjectIdentifierById]
+    [t, getIssueById, getProjectIdentifierById, router]
   );
 }
