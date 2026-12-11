@@ -44,6 +44,7 @@ from plane.db.models.intake import IntakeIssueStatus
 from plane.utils.host import base_host
 from plane.utils.order_queryset import PROJECT_ORDER_BY_ALLOWLIST, sanitize_order_by
 from plane.utils.project_auto_membership import auto_join_projects
+from plane.utils.project_for_approval_state import add_for_approval_state
 
 
 class ProjectViewSet(BaseViewSet):
@@ -298,6 +299,7 @@ class ProjectViewSet(BaseViewSet):
                     for state in DEFAULT_STATES
                 ]
             )
+            add_for_approval_state(serializer.instance.id, actor=request.user)
 
             project = self.get_queryset().filter(pk=serializer.data["id"]).first()
 

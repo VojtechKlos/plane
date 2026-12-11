@@ -12,6 +12,10 @@ DEBUG = True
 # added to; the auto-membership tests switch it on themselves
 PROJECT_AUTO_MEMBERSHIP = False
 
+# Upstream tests expect exactly the default states on a new project; the
+# For Approval tests switch it on themselves
+PROJECT_FOR_APPROVAL_STATE = False
+
 # Send it in a dummy outbox
 EMAIL_BACKEND = "django.core.mail.backends.locmem.EmailBackend"
 

@@ -399,6 +399,11 @@ PROJECT_AUTO_MEMBERSHIP_ROLE = int(os.environ.get("PROJECT_AUTO_MEMBERSHIP_ROLE"
 if PROJECT_AUTO_MEMBERSHIP_ROLE not in (5, 15, 20):
     raise ImproperlyConfigured("PROJECT_AUTO_MEMBERSHIP_ROLE must be 5 (Guest), 15 (Member) or 20 (Admin)")
 
+# Give every new project a "For Approval" state (completed group, before Done)
+# (on by default; PROJECT_FOR_APPROVAL_STATE=0 turns it off),
+# see plane/utils/project_for_approval_state.py
+PROJECT_FOR_APPROVAL_STATE = os.environ.get("PROJECT_FOR_APPROVAL_STATE", "1") == "1"
+
 # Unsplash Access key
 UNSPLASH_ACCESS_KEY = os.environ.get("UNSPLASH_ACCESS_KEY")
 # Github Access Token
